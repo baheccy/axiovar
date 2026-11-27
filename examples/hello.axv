@@ -1,0 +1,27 @@
+import std.math
+
+pub const i32:MAX = 100
+
+extern "C" fn i32:abs(i32:x)
+
+fn i16:suma(i16:a, i16:b) {
+    return a + b
+}
+
+fn void:outputR(str:respuesta = "hello world") {
+    console.out("{respuesta}")
+}
+
+fn void:incrementar(&mut i32:n) {
+    n += 1
+}
+
+fn void:main() {
+    console.out("hola")
+    console.out("{suma(5, 8)}")
+    outputR()
+    outputR("rust,\npython,\nc.")
+
+    mut c := 0
+    incrementar(&mut c)
+}

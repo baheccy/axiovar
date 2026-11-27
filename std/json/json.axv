@@ -1,0 +1,57 @@
+// std.json — Parser y serializador JSON
+
+extern "C" fn ptr<void>:axv_rt_json_parse(str:input, &mut str:out_err)
+extern "C" fn void:axv_rt_json_free(ptr<void>:v)
+extern "C" fn i32:axv_rt_json_type(ptr<void>:v)
+extern "C" fn bool:axv_rt_json_as_bool(ptr<void>:v)
+extern "C" fn f64:axv_rt_json_as_number(ptr<void>:v)
+extern "C" fn str:axv_rt_json_as_string(ptr<void>:v)
+extern "C" fn u64:axv_rt_json_array_len(ptr<void>:v)
+extern "C" fn ptr<void>:axv_rt_json_array_get(ptr<void>:v, u64:idx)
+extern "C" fn ptr<void>:axv_rt_json_object_get(ptr<void>:v, str:key)
+extern "C" fn str:axv_rt_json_stringify(ptr<void>:v)
+
+pub fn Result<ptr<void>, str>:parse(str:input) {
+    mut str:err_msg = ""
+    ptr<void>:val = axv_rt_json_parse(input, &mut err_msg)
+    if val IS null {
+        return err(err_msg)
+    }
+    return ok(val)
+}
+
+pub fn void:release(ptr<void>:v) {
+    axv_rt_json_free(v)
+}
+
+pub fn i32:kind(ptr<void>:v) {
+    return axv_rt_json_type(v)
+}
+
+pub fn bool:as_bool(ptr<void>:v) {
+    return axv_rt_json_as_bool(v)
+}
+
+pub fn f64:as_number(ptr<void>:v) {
+    return axv_rt_json_as_number(v)
+}
+
+pub fn str:as_string(ptr<void>:v) {
+    return axv_rt_json_as_string(v)
+}
+
+pub fn u64:array_len(ptr<void>:v) {
+    return axv_rt_json_array_len(v)
+}
+
+pub fn ptr<void>:array_get(ptr<void>:v, u64:idx) {
+    return axv_rt_json_array_get(v, idx)
+}
+
+pub fn ptr<void>:object_get(ptr<void>:v, str:key) {
+    return axv_rt_json_object_get(v, key)
+}
+
+pub fn str:stringify(ptr<void>:v) {
+    return axv_rt_json_stringify(v)
+}

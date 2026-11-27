@@ -1,0 +1,26 @@
+// std.time — Reloj, duraciones y formato UTC
+
+extern "C" fn i64:axv_time_now_ms()
+extern "C" fn i64:axv_time_now_ns()
+extern "C" fn void:axv_time_sleep_ms(i64:ms)
+extern "C" fn str:axv_time_format_utc(i64:epoch_ms)
+
+pub fn i64:now_ms() {
+    return axv_time_now_ms()
+}
+
+pub fn i64:now_ns() {
+    return axv_time_now_ns()
+}
+
+pub fn void:sleep_ms(i64:ms) {
+    axv_time_sleep_ms(ms)
+}
+
+pub fn str:format_utc(i64:epoch_ms) {
+    return axv_time_format_utc(epoch_ms)
+}
+
+pub fn i64:elapsed_ms(i64:start_ms) {
+    return axv_time_now_ms() - start_ms
+}

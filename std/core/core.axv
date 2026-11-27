@@ -1,0 +1,52 @@
+// std.core — Núcleo estándar de Axiovar
+
+extern "C" fn void:axv_rt_panic(str:message)
+extern "C" fn usize:axv_str_byte_len(str:s)
+extern "C" fn usize:axv_str_char_len(str:s)
+extern "C" fn char:axv_str_char_at(str:s, usize:char_index)
+extern "C" fn str:axv_str_concat(str:a, str:b)
+extern "C" fn bool:axv_str_eq(str:a, str:b)
+extern "C" fn i32:axv_str_cmp(str:a, str:b)
+extern "C" fn i64:axv_str_find(str:haystack, str:needle)
+extern "C" fn str:axv_str_replace(str:s, str:from, str:to)
+extern "C" fn str:axv_str_substr(str:s, usize:start, usize:len)
+
+pub fn void:panic(str:message) {
+    axv_rt_panic(message)
+}
+
+pub fn usize:str_byte_len(str:s) {
+    return axv_str_byte_len(s)
+}
+
+pub fn usize:str_char_len(str:s) {
+    return axv_str_char_len(s)
+}
+
+pub fn char:str_char_at(str:s, usize:idx) {
+    return axv_str_char_at(s, idx)
+}
+
+pub fn str:str_concat(str:a, str:b) {
+    return axv_str_concat(a, b)
+}
+
+pub fn bool:str_eq(str:a, str:b) {
+    return axv_str_eq(a, b)
+}
+
+pub fn i32:str_cmp(str:a, str:b) {
+    return axv_str_cmp(a, b)
+}
+
+pub fn i64:str_find(str:haystack, str:needle) {
+    return axv_str_find(haystack, needle)
+}
+
+pub fn str:str_replace(str:s, str:from, str:to) {
+    return axv_str_replace(s, from, to)
+}
+
+pub fn str:str_substr(str:s, usize:start, usize:len) {
+    return axv_str_substr(s, start, len)
+}

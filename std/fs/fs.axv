@@ -1,0 +1,44 @@
+// std.fs — Archivos y rutas POSIX
+
+extern "C" fn bool:axv_fs_exists(str:path)
+extern "C" fn bool:axv_fs_write_file(str:path, str:content)
+extern "C" fn bool:axv_fs_read_file(str:path, &mut str:out_content)
+extern "C" fn bool:axv_fs_remove(str:path)
+extern "C" fn bool:axv_fs_mkdir(str:path)
+extern "C" fn i64:axv_fs_size(str:path)
+extern "C" fn str:axv_fs_path_join(str:a, str:b)
+
+pub fn bool:exists(str:path) {
+    return axv_fs_exists(path)
+}
+
+pub fn Result<str, str>:read_file(str:path) {
+    mut str:buf = ""
+    if NOT axv_fs_read_file(path, &mut buf) {
+        return err("no se pudo leer el archivo")
+    }
+    return ok(buf)
+}
+
+pub fn Result<bool, str>:write_file(str:path, str:content) {
+    if NOT axv_fs_write_file(path, content) {
+        return err("no se pudo escribir el archivo")
+    }
+    return ok(true)
+}
+
+pub fn bool:remove(str:path) {
+    return axv_fs_remove(path)
+}
+
+pub fn bool:mkdir(str:path) {
+    return axv_fs_mkdir(path)
+}
+
+pub fn i64:size(str:path) {
+    return axv_fs_size(path)
+}
+
+pub fn str:path_join(str:a, str:b) {
+    return axv_fs_path_join(a, b)
+}

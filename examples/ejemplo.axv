@@ -1,0 +1,31 @@
+
+const i32:MAX = 100
+const str:VERSION = "Axiovar v0.3"
+
+fn void:main() {
+    i8:a = 100
+    i16:b = -180
+    u16:c = 65535
+    f32:pi = 3.14159
+    bool:activo = true
+    char:letra = 'A'
+
+    mut i32:contador = 0
+    contador += 10
+    contador *= 2
+
+    x := 25
+    y := 50
+
+    console.out("Version: {VERSION}")
+    console.out("MAX: {MAX}")
+    console.out("a: {a}")
+    console.out("b: {b}")
+    console.out("c: {c}")
+    console.out("pi: {pi}")
+    console.out("activo: {activo}")
+    console.out("letra: {letra}")
+    console.out("contador: {contador}")
+    console.out("suma: {x + y}")
+}
+

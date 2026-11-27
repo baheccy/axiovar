@@ -1,0 +1,83 @@
+// std.math — Constantes y funciones matemáticas de Axiovar
+
+pub const f64:PI = 3.14159265358979323846
+pub const f64:TAU = 6.28318530717958647692
+pub const f64:E = 2.71828182845904523536
+
+extern "C" fn f64:sqrt(f64:x)
+extern "C" fn f64:pow(f64:base, f64:exp)
+extern "C" fn f64:sin(f64:x)
+extern "C" fn f64:cos(f64:x)
+extern "C" fn f64:tan(f64:x)
+extern "C" fn f64:floor(f64:x)
+extern "C" fn f64:ceil(f64:x)
+extern "C" fn f64:round(f64:x)
+extern "C" fn f64:fabs(f64:x)
+
+pub fn i32:abs_i32(i32:x) {
+    if x < 0: return -x
+    return x
+}
+
+pub fn i64:abs_i64(i64:x) {
+    if x < 0: return -x
+    return x
+}
+
+pub fn f64:abs_f64(f64:x) {
+    return fabs(x)
+}
+
+pub fn i32:min_i32(i32:a, i32:b) {
+    if a < b: return a
+    return b
+}
+
+pub fn i32:max_i32(i32:a, i32:b) {
+    if a > b: return a
+    return b
+}
+
+pub fn i32:clamp_i32(i32:v, i32:lo, i32:hi) {
+    if v < lo: return lo
+    if v > hi: return hi
+    return v
+}
+
+pub fn f64:min_f64(f64:a, f64:b) {
+    if a < b: return a
+    return b
+}
+
+pub fn f64:max_f64(f64:a, f64:b) {
+    if a > b: return a
+    return b
+}
+
+pub fn f64:sqrt_f64(f64:x) {
+    return sqrt(x)
+}
+
+pub fn f64:pow_f64(f64:b, f64:e) {
+    return pow(b, e)
+}
+
+pub fn f64:sin_f64(f64:x) {
+    return sin(x)
+}
+
+pub fn f64:cos_f64(f64:x) {
+    return cos(x)
+}
+
+pub fn f64:floor_f64(f64:x) {
+    return floor(x)
+}
+
+pub fn f64:ceil_f64(f64:x) {
+    return ceil(x)
+}
+
+pub fn f64:round_f64(f64:x) {
+    return round(x)
+}

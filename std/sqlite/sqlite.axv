@@ -1,0 +1,66 @@
+// std.sqlite — Integración modular con SQLite mediante libsqlite3.so.0
+
+extern "C" fn ptr<void>:axv_rt_sqlite_open(str:path, &mut str:out_err)
+extern "C" fn void:axv_rt_sqlite_close(ptr<void>:db)
+extern "C" fn bool:axv_rt_sqlite_exec(ptr<void>:db, str:sql, &mut str:out_err)
+extern "C" fn ptr<void>:axv_rt_sqlite_prepare(ptr<void>:db, str:sql, &mut str:out_err)
+extern "C" fn bool:axv_rt_sqlite_bind_int(ptr<void>:st, i32:index, i64:val)
+extern "C" fn bool:axv_rt_sqlite_bind_text(ptr<void>:st, i32:index, str:val)
+extern "C" fn i32:axv_rt_sqlite_step(ptr<void>:st)
+extern "C" fn i64:axv_rt_sqlite_col_int(ptr<void>:st, i32:col)
+extern "C" fn str:axv_rt_sqlite_col_text(ptr<void>:st, i32:col)
+extern "C" fn void:axv_rt_sqlite_finalize(ptr<void>:st)
+
+pub fn Result<ptr<void>, str>:open(str:path) {
+    mut str:err_msg = ""
+    ptr<void>:db = axv_rt_sqlite_open(path, &mut err_msg)
+    if db IS null {
+        return err(err_msg)
+    }
+    return ok(db)
+}
+
+pub fn void:close(ptr<void>:db) {
+    axv_rt_sqlite_close(db)
+}
+
+pub fn Result<bool, str>:exec(ptr<void>:db, str:sql) {
+    mut str:err_msg = ""
+    if NOT axv_rt_sqlite_exec(db, sql, &mut err_msg) {
+        return err(err_msg)
+    }
+    return ok(true)
+}
+
+pub fn Result<ptr<void>, str>:prepare(ptr<void>:db, str:sql) {
+    mut str:err_msg = ""
+    ptr<void>:st = axv_rt_sqlite_prepare(db, sql, &mut err_msg)
+    if st IS null {
+        return err(err_msg)
+    }
+    return ok(st)
+}
+
+pub fn bool:bind_int(ptr<void>:st, i32:index, i64:val) {
+    return axv_rt_sqlite_bind_int(st, index, val)
+}
+
+pub fn bool:bind_text(ptr<void>:st, i32:index, str:val) {
+    return axv_rt_sqlite_bind_text(st, index, val)
+}
+
+pub fn i32:step(ptr<void>:st) {
+    return axv_rt_sqlite_step(st)
+}
+
+pub fn i64:col_int(ptr<void>:st, i32:col) {
+    return axv_rt_sqlite_col_int(st, col)
+}
+
+pub fn str:col_text(ptr<void>:st, i32:col) {
+    return axv_rt_sqlite_col_text(st, col)
+}
+
+pub fn void:finalize(ptr<void>:st) {
+    axv_rt_sqlite_finalize(st)
+}

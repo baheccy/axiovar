@@ -1,0 +1,30 @@
+// std.collections — Vec<T>, split/join y utilidades de colección
+
+extern "C" fn Vec<str>:axv_str_split(str:s, str:sep)
+extern "C" fn str:axv_str_join(&Vec<str>:parts, str:sep)
+
+pub fn Vec<str>:split(str:s, str:sep) {
+    return axv_str_split(s, sep)
+}
+
+pub fn i32:sum_i32(&Vec<i32>:xs, usize:len) {
+    mut i32:total = 0
+    for usize:i in 0..len {
+        total += xs[i]
+    }
+    return total
+}
+
+pub fn bool:contains_i32(&Vec<i32>:xs, usize:len, i32:target) {
+    for usize:i in 0..len {
+        if xs[i] IS target: return true
+    }
+    return false
+}
+
+pub fn i64:index_of_i32(&Vec<i32>:xs, usize:len, i32:target) {
+    for usize:i in 0..len {
+        if xs[i] IS target: return i as i64
+    }
+    return -1
+}

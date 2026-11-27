@@ -1,0 +1,28 @@
+
+fn void:main() {
+    i32:a = 20
+    i32:b = 6
+
+    console.out("Suma: {a + b}")
+    console.out("Resta: {a - b}")
+    console.out("Multiplicacion: {a * b}")
+    console.out("Division: {a / b}")
+    console.out("Modulo: {a % b}")
+
+    console.out("Precedencia: {a + b * 2}")
+
+    bool:r1 = a > b
+    bool:r2 = a IS 20
+    bool:r3 = a DIFFERENT b
+    bool:r4 = true AND false
+    bool:r5 = true OR false
+    bool:r6 = NOT false
+
+    console.out("Mayor: {r1}")
+    console.out("Igual: {r2}")
+    console.out("Diferente: {r3}")
+    console.out("AND: {r4}")
+    console.out("OR: {r5}")
+    console.out("NOT: {r6}")
+}
+

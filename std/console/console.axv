@@ -1,0 +1,21 @@
+// std.console — Consola de E/S estándar
+
+pub fn void:println(str:s) {
+    console.out("{s}")
+}
+
+pub fn void:print(str:s) {
+    console.raw("{s}")
+}
+
+pub fn void:eprintln(str:s) {
+    console.err("{s}")
+}
+
+pub fn str:read_line() {
+    return console.input()
+}
+
+pub fn char:read_key() {
+    return console.readkey()
+}
